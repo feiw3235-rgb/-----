@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>带派智能聊天室</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <!-- 登录页面 -->
+    <div id="login-container" class="login-container">
+        <h1 class="app-title">带派智能聊天室</h1>
+        <div id="error-message" class="error-message"></div>
+        <div class="input-group">
+            <label for="username">昵称</label>
+            <input type="text" id="username" placeholder="请输入您的昵称" maxlength="20">
+        </div>
+        <div class="input-group">
+            <label for="server">选择服务器</label>
+            <select id="server">
+                <option value="">正在加载服务器...</option>
+            </select>
+        </div>
+        <button class="login-btn" onclick="handleLogin()">登录</button>
+    </div>
+
+    <!-- 聊天室页面 -->
+    <div id="chat-container" class="chat-container hidden">
+        <div class="chat-header">
+            <h2 class="chat-title">带派智能聊天室</h2>
+        </div>
+        <div class="chat-body">
+            <div class="user-list-container">
+                <div class="user-list">
+                    <h3>在线用户 <span id="online-count">(0)</span></h3>
+                    <div id="users" class="users"></div>
+                </div>
+            </div>
+            <div class="messages-container" id="messages">
+                <!-- 消息会动态添加到这里 -->
+            </div>
+        </div>
+        <div class="chat-footer">
+            <textarea 
+                id="message-input" 
+                class="message-input" 
+                placeholder="输入消息... 支持@xxx命令，例如 @电影 URL 或 @川小农 问题"
+                rows="1"
+            ></textarea>
+            <button class="send-btn" onclick="toggleEmojiPicker()">😊</button>
+            <button class="send-btn" onclick="sendMessage()">发送</button>
+            <button class="footer-logout-btn" onclick="logout()">退出</button>
+        </div>
+        <div id="emoji-picker" class="emoji-picker"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+    <style>
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</body>
+</html>
